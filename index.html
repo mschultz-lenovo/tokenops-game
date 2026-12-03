@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Token Ops Challenge</title>
+<script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
 <link rel="stylesheet" href="vendor/cakeand.css">
 <style>
 /* ---- Full-viewport fluid shell — fills any screen ratio ---- */
@@ -154,10 +155,10 @@ button:disabled{cursor:not-allowed}
 /* TokenOps Optimize card — matches demo What If + Hello PC AI consumer tokens */
 .opt-card{
   flex:none;align-self:stretch;box-sizing:border-box;
-  width:min(300px, 28vw);min-width:240px;max-width:300px;
+  width:min(336px, 30vw);min-width:260px;max-width:340px;
   height:100%;min-height:0;
-  display:flex;flex-direction:column;gap:8px;justify-content:center;
-  padding:14px 18px;
+  display:flex;flex-direction:column;gap:6px;justify-content:center;
+  padding:12px 16px;
   border-radius:var(--radius-400);
   background:linear-gradient(126deg,
     var(--color-ai-consumer-fill-start) 8%,
@@ -169,20 +170,22 @@ button:disabled{cursor:not-allowed}
   overflow:hidden;
 }
 .opt-card-head{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;
 }
 .opt-card-brand{
-  display:inline-flex;align-items:center;gap:8px;
-  font-size:14px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
-  color:var(--color-ai-consumer-on-fill);
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:13px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;
+  color:var(--color-ai-consumer-on-fill);white-space:nowrap;
 }
 .opt-card-brand svg{flex:none;width:18px;height:18px}
 .opt-demo{
-  display:inline-flex;align-items:center;height:28px;padding:4px 12px;
+  display:inline-flex;align-items:center;height:22px;padding:2px 9px;
   border-radius:var(--radius-1000);
-  background:var(--color-surfaces-container);
-  color:var(--color-info-info);
-  font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  background:rgba(255,255,255,0.18);
+  border:1px solid rgba(255,255,255,0.45);
+  color:#fff;
+  font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  white-space:nowrap;
 }
 .opt-card-title{
   margin:0;font-size:18px;font-weight:700;line-height:1.2;
@@ -317,8 +320,8 @@ button:disabled{cursor:not-allowed}
   flex:none;height:var(--controls-h);min-height:var(--controls-h);max-height:var(--controls-h);
   margin-left:var(--page-inset-left) !important;
   margin-right:var(--page-inset-right) !important;
-  margin-bottom:12px !important;
-  overflow:hidden;box-sizing:border-box;
+  margin-bottom:14px !important;
+  overflow:visible;box-sizing:border-box;
 }
 .controls-tray{
   flex:1;display:flex;align-items:stretch;gap:var(--space-200);
@@ -327,6 +330,73 @@ button:disabled{cursor:not-allowed}
   box-shadow:var(--elevation-0);
   padding:14px 20px;
   min-width:0;min-height:0;height:100%;box-sizing:border-box;
+}
+.controls-idle{
+  flex:none;
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+  margin:0 var(--page-inset-right) 12px var(--page-inset-left);
+  padding:10px 18px;
+  border-radius:var(--radius-400);
+  background:color-mix(in srgb, var(--color-surfaces-container) 78%, transparent);
+  border:var(--stroke-100) dashed var(--color-stroke-border);
+  box-sizing:border-box;
+  user-select:none;
+  pointer-events:none;
+}
+.controls-idle-dials{
+  display:flex;align-items:center;gap:18px;flex:none;
+}
+.controls-idle-dial{
+  display:flex;align-items:center;gap:10px;
+  color:var(--color-text-icon-secondary);
+}
+.controls-idle-knob{
+  width:34px;height:34px;border-radius:var(--radius-1000);flex:none;
+  border:1.5px dashed var(--color-stroke-border);
+  background:var(--color-surfaces-on-container);
+  position:relative;
+  animation:idleBreathe 3.2s ease-in-out infinite;
+}
+.controls-idle-dial:nth-child(2) .controls-idle-knob{animation-delay:.45s}
+.controls-idle-dial:nth-child(3) .controls-idle-knob{animation-delay:.9s}
+.controls-idle-knob::after{
+  content:"";position:absolute;left:15px;top:5px;width:2px;height:10px;
+  border-radius:2px;background:var(--color-text-icon-placeholder);
+  transform-origin:1px 12px;transform:rotate(-35deg);
+}
+.controls-idle-label{
+  font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--color-text-icon-secondary);white-space:nowrap;
+}
+.controls-idle-sep{
+  width:1px;height:28px;background:var(--color-stroke-border-low);flex:none;
+}
+.controls-idle-supply{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;flex:1;
+}
+.controls-idle-supply-title{
+  font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--color-text-icon-placeholder);margin-right:4px;white-space:nowrap;
+}
+.controls-idle-pill{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:4px 10px;border-radius:var(--radius-1000);
+  background:var(--color-surfaces-container);
+  border:var(--stroke-100) solid var(--color-stroke-border-low);
+  font-size:12px;font-weight:600;color:var(--color-text-icon-secondary);
+  white-space:nowrap;
+}
+.controls-idle-badge{
+  display:inline-flex;align-items:center;gap:6px;flex:none;
+  padding:5px 12px;border-radius:var(--radius-1000);
+  background:var(--color-surfaces-on-container);
+  border:var(--stroke-100) solid var(--color-stroke-border);
+  font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--color-text-icon-secondary);white-space:nowrap;
+}
+@keyframes idleBreathe{
+  0%,100%{opacity:.55;transform:scale(1)}
+  50%{opacity:.92;transform:scale(1.03)}
 }
 .wl{
   background:var(--color-surfaces-container);
@@ -725,7 +795,7 @@ button:disabled{cursor:not-allowed}
 .hint-slot{
   width:min(240px,22vw);min-width:180px;max-width:260px;
   align-self:stretch;flex:none;height:100%;min-height:0;box-sizing:border-box;
-  display:flex;overflow:hidden;
+  display:flex;overflow:visible;
 }
 .hint-slot > .hint-reveal,
 .hint-slot > .hint-card.control-hint,
@@ -1346,7 +1416,7 @@ button:disabled{cursor:not-allowed}
   line-height:1.35;color:var(--color-text-icon-secondary);
 }
 .learn-cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:6px}
-.learn-cta-row .cta{min-width:240px;height:104px;font-size:34px;padding:0 44px}
+.learn-cta-row .cta{min-width:280px;height:92px;font-size:28px;padding:0 40px}
 .learn-stage{
   min-width:0;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:14px;
 }
@@ -1436,10 +1506,10 @@ button:disabled{cursor:not-allowed}
   background:var(--color-surfaces-container);
   box-shadow:var(--elevation-0);
   overflow:hidden;
-  animation:learnRise .65s .28s cubic-bezier(.2,.8,.2,1) both;
+  animation:learnRise .65s .22s cubic-bezier(.2,.8,.2,1) both;
 }
 .learn-pillar{
-  padding:18px 22px;display:flex;flex-direction:column;gap:6px;min-width:0;
+  padding:20px 24px;display:flex;flex-direction:column;gap:6px;min-width:0;
   border-right:var(--stroke-100) solid var(--color-stroke-border-low);
 }
 .learn-pillar:last-child{border-right:0}
@@ -1447,7 +1517,7 @@ button:disabled{cursor:not-allowed}
   font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
   color:var(--color-primary-primary);
 }
-.learn-pillar .t{font-size:22px;font-weight:700;line-height:1.15;color:var(--color-text-icon-primary)}
+.learn-pillar .t{font-size:21px;font-weight:700;line-height:1.15;color:var(--color-text-icon-primary)}
 .learn-pillar .d{font-size:15px;font-weight:500;line-height:1.35;color:var(--color-text-icon-secondary)}
 @keyframes learnRise{
   from{opacity:0;transform:translateY(18px)}
@@ -1473,7 +1543,7 @@ button:disabled{cursor:not-allowed}
   .score-board,.score-board::before,.score-trophy,.lb-row,.lb-row.mine,
   .score-join--cta,.score-join--cta .cta-invite,
   .learn-receipt,.learn-receipt::before,.learn-ba-num.after,
-  .learn-strip,.finish-confetti i,
+  .learn-strip,.controls-idle-knob,.finish-confetti i,
   .goal-row.is-done,.dial.is-active .ptr,.dial.is-active .det span.on{animation:none !important}
   .goal-meter span.on{transform:none}
   .bill-seg{transition-delay:0s !important}
@@ -1519,29 +1589,65 @@ var PROPS = { idleSeconds: 60, resultSeconds: 40, hintAfterMoves: 4 };
 // =====================================================================
 var W = [
   { id: 'air', tag: 'Featured', who: '', task: 'Customer service chat', unit: 'chat', units: 'chats',
+    demandLabel: '100K chats / month',
     vol: [250e3, 500e3, 1e6, 1.3e6, 2e6], volL: ['250K', '500K', '1M', '1.3M', '2M'],
     cr: [0.03, 0.10, 0.21], fe: [0.02, 0.05, 0.13], fc: [4e6, 6e5, 1.5e5], fixed: 30000,
     lc: [0.6, 1.0, 2.2], lf: [0.3, 0.6, 1.4], minM: 1, tPer: 0.08, tLat: 1.5, tRes: 75,
-    factory: 'private AI cluster', factoryShort: 'Cluster', factoryCap: 'Cluster you own',
-    facts: [['Demand', '1M chats a month'], ['Data', 'Passenger personal data'], ['Speed', 'Fast — passengers are waiting'], ['Factory', 'Private AI cluster']] },
+    factory: 'Self-hosted cluster', factoryShort: 'Cluster', factoryCap: 'Cluster you own',
+    facts: [['Demand', '100K chats / month'], ['Data', 'Passenger personal data'], ['Speed', 'Fast — passengers are waiting'], ['Factory', 'Self-hosted cluster']] },
+  { id: 'clm', tag: 'Regulated', who: 'Insurance carrier', task: 'Claims review assistant', unit: 'claim', units: 'claims',
+    demandLabel: '100K claims / month',
+    vol: [20e3, 50e3, 100e3, 200e3, 400e3], volL: ['20K', '50K', '100K', '200K', '400K'],
+    cr: [0.20, 0.60, 1.20], fe: [0, 0, 0], fc: [2e6, 1.5e5, 3e4], fixed: 37000,
+    lc: [2.0, 3.0, 6.0], lf: [1.5, 2.2, 4.5], minM: 1, tPer: 0.37, tLat: 6, tRes: 100,
+    factory: 'Self-hosted sovereign cluster', factoryShort: 'Factory', factoryCap: 'In-country factory',
+    facts: [['Demand', '100K claims / month'], ['Data', 'Sovereign — stays in-country'], ['Speed', 'Relaxed — accuracy first'], ['Factory', 'Self-hosted sovereign cluster']] },
+  { id: 'sup', tag: 'Enterprise', who: 'Whole workforce', task: 'Enterprise super agent', unit: 'task', units: 'tasks',
+    demandLabel: '3K agent tasks / employee / month',
+    vol: [100e3, 250e3, 500e3, 1e6, 2e6], volL: ['100K', '250K', '500K', '1M', '2M'],
+    cr: [0.10, 0.30, 0.90], fe: [0.03, 0.08, 0.25], fc: [1e7, 2e6, 6e5], fixed: 150000,
+    lc: [1.5, 2.5, 5.0], lf: [1.0, 1.6, 2.5], minM: 2, tPer: 0.50, tLat: 4, tRes: 75,
+    factory: 'Enterprise AI factory', factoryShort: 'Factory', factoryCap: 'Enterprise AI factory',
+    facts: [['Demand', '3K agent tasks / employee / month'], ['Data', 'Internal company data'], ['Speed', 'Volume over speed'], ['Factory', 'Enterprise AI factory']] },
   { id: 'dev', tag: 'Builders', who: 'Engineering team', task: 'Developer coding agent', unit: 'request', units: 'requests',
+    demandLabel: '1K requests / developer / month',
     vol: [50e3, 100e3, 250e3, 500e3, 1e6], volL: ['50K', '100K', '250K', '500K', '1M'],
     cr: [0.08, 0.25, 0.60], fe: [0.05, 0.12, 0.30], fc: [1e6, 2e5, 2e4], fixed: 4000,
     lc: [1.0, 1.8, 4.0], lf: [0.6, 1.2, 3.0], minM: 1, tPer: 0.10, tLat: 3, tRes: 75,
     factory: 'ThinkStation PGX', factoryShort: 'PGX', factoryCap: 'PGX at the desk',
-    facts: [['Demand', '250K requests a month'], ['Data', 'Proprietary source code'], ['Speed', 'Balanced — keep devs in flow'], ['Factory', 'ThinkStation PGX']] },
-  { id: 'sup', tag: 'Enterprise', who: 'Whole workforce', task: 'Enterprise super agent', unit: 'task', units: 'tasks',
-    vol: [100e3, 250e3, 500e3, 1e6, 2e6], volL: ['100K', '250K', '500K', '1M', '2M'],
-    cr: [0.10, 0.30, 0.90], fe: [0.03, 0.08, 0.25], fc: [1e7, 2e6, 6e5], fixed: 150000,
-    lc: [1.5, 2.5, 5.0], lf: [1.0, 1.6, 2.5], minM: 2, tPer: 0.50, tLat: 4, tRes: 75,
-    factory: 'AI factory', factoryShort: 'Factory', factoryCap: 'AI factory you own',
-    facts: [['Demand', '500K agent tasks a month'], ['Data', 'Internal company data'], ['Speed', 'Volume over speed'], ['Factory', 'Enterprise AI factory']] },
-  { id: 'clm', tag: 'Regulated', who: 'Insurance carrier', task: 'Claims review assistant', unit: 'claim', units: 'claims',
-    vol: [20e3, 50e3, 100e3, 200e3, 400e3], volL: ['20K', '50K', '100K', '200K', '400K'],
-    cr: [0.20, 0.60, 1.20], fe: [0, 0, 0], fc: [2e6, 1.5e5, 3e4], fixed: 37000,
-    lc: [2.0, 3.0, 6.0], lf: [1.5, 2.2, 4.5], minM: 1, tPer: 0.37, tLat: 6, tRes: 100,
-    factory: 'in-country AI factory', factoryShort: 'Factory', factoryCap: 'In-country factory',
-    facts: [['Demand', '100K claims a month'], ['Data', 'Sovereign — stays in-country'], ['Speed', 'Relaxed — accuracy first'], ['Factory', 'In-country factory']] }
+    facts: [['Demand', '1K requests / developer / month'], ['Data', 'Proprietary source code'], ['Speed', 'Balanced — keep devs in flow'], ['Factory', 'ThinkStation PGX']] }
+];
+var SUPPLY_OPTIONS = [
+  { n: 1, label: 'Self-hosted cluster' },
+  { n: 2, label: 'Self-hosted sovereign cluster' },
+  { n: 3, label: 'Cloud model provider' },
+  { n: 4, label: 'Frontier lab' }
+];
+var INTRO_STEPS = [
+  {
+    n: '01',
+    short: 'The token',
+    kick: '01 · The token',
+    title: 'Unit of AI work',
+    desc: 'Every prompt and answer is counted in tokens — and that count drives your monthly AI bill.',
+    next: 'Next: Demand'
+  },
+  {
+    n: '02',
+    short: 'Demand · TokenOps',
+    kick: '02 · Demand · TokenOps',
+    title: 'Right-size where spend goes',
+    desc: 'Once tokens are visible, TokenOps matches each workload to the right model size and budget.',
+    next: 'Next: Supply'
+  },
+  {
+    n: '03',
+    short: 'Supply · Enterprise AI factory',
+    kick: '03 · Supply · Enterprise AI factory',
+    title: 'Run on GPUs you already own',
+    desc: 'Move steady workloads from public cloud to your Enterprise AI factory so idle GPUs start paying off.',
+    next: ''
+  }
 ];
 var MOD_L = ['7B', '70B', '700B'];
 var CLOUD = [100, 75, 50, 25, 0];
@@ -1682,7 +1788,7 @@ function wins(w) {
 function Game(props) {
   this.props = props;
   this.state = {
-    screen: 'intro', wi: 0, v: 2, m: 2, p: 0, t: false, key: null, moves: 0,
+    screen: 'intro', introStep: 0, wi: 0, v: 2, m: 2, p: 0, t: false, key: null, moves: 0,
     last: Date.now(), initials: '', kbOpen: false, posted: false, claiming: false, postSkipped: false,
     board: [], boardFilter: 'all', result: null, scene: emptyCustomScene(), customSelected: false,
     runW: null, homeOpen: false, lbOpen: false, finishOpen: false, hintOpen: false
@@ -1708,6 +1814,14 @@ Game.prototype.toPick = function () {
     screen: 'pick', kbOpen: false, homeOpen: false, lbOpen: false, finishOpen: false, runW: null,
     scene: emptyCustomScene(), customSelected: false, last: Date.now()
   });
+};
+Game.prototype.setIntroStep = function (idx) {
+  var n = Math.max(0, Math.min(INTRO_STEPS.length - 1, idx));
+  this.setState({ introStep: n, last: Date.now() });
+};
+Game.prototype.nextIntroStep = function () {
+  var next = (this.state.introStep + 1) % INTRO_STEPS.length;
+  this.setState({ introStep: next, last: Date.now() });
 };
 Game.prototype.begin = function (wi) {
   var s = this.state;
@@ -1764,7 +1878,7 @@ Game.prototype.closeLeaderboard = function () {
 Game.prototype.resetSession = function (clearBoard) {
   var board = clearBoard ? [] : this.state.board;
   this.setState({
-    screen: 'intro', wi: 0, v: 2, m: 2, p: 0, t: false, key: null, moves: 0,
+    screen: 'intro', introStep: 0, wi: 0, v: 2, m: 2, p: 0, t: false, key: null, moves: 0,
     last: Date.now(), initials: '', kbOpen: false, posted: false, claiming: false, postSkipped: false,
     result: null, scene: emptyCustomScene(), customSelected: false,
     runW: null, homeOpen: false, lbOpen: false, finishOpen: false, hintOpen: false, board: board
@@ -1786,7 +1900,7 @@ Game.prototype.goto = function (screen) {
   if (screen === s.screen || !this.canGoto(screen)) return;
   if (screen === 'intro') {
     this.setState({
-      screen: 'intro', kbOpen: false, homeOpen: false, lbOpen: false, finishOpen: false, last: Date.now(),
+      screen: 'intro', introStep: 0, kbOpen: false, homeOpen: false, lbOpen: false, finishOpen: false, last: Date.now(),
       runW: null, result: null, claiming: false, postSkipped: false, initials: ''
     });
     return;
@@ -1865,9 +1979,7 @@ Game.prototype.continueFinish = function () {
 Game.prototype.toResult = function () { this.finish('win'); };
 Game.prototype.knob = function (i, d) {
   var s = this.state;
-  if (s.screen === 'intro') { this.toPick(); return; }
-  if (s.screen === 'pick') { this.pickWorkload((s.wi + d + W.length) % W.length); return; }
-  if (s.screen === 'result') return;
+  if (s.screen !== 'bill') return;
   var key = ['v', 'm', 'p'][i], max = [4, 2, 4][i];
   var n = Math.max(0, Math.min(max, s[key] + d));
   if (n === s[key]) return;
@@ -1876,9 +1988,7 @@ Game.prototype.knob = function (i, d) {
 };
 Game.prototype.toggle = function () {
   var s = this.state;
-  if (s.screen === 'intro') { this.toPick(); return; }
-  if (s.screen === 'pick') { this.begin(s.wi); return; }
-  if (s.screen === 'result') return;
+  if (s.screen !== 'bill') return;
   this.change({ t: !s.t }, 't');
 };
 Game.prototype.startClaim = function () {
@@ -2026,13 +2136,13 @@ Game.prototype.renderVals = function () {
   var sorted = filtered.slice().sort(function (a, b) { return b.score - a.score || a.id - b.id; });
   var sortedAll = s.board.slice().sort(function (a, b) { return b.score - a.score || a.id - b.id; });
   var mine = s.board.length ? s.board[s.board.length - 1].id : null;
-  var catLabels = { air: 'Chat', dev: 'Coding', sup: 'Enterprise', clm: 'Claims', custom: 'Custom' };
+  var catLabels = { air: 'Chat', clm: 'Claims', sup: 'Enterprise', dev: 'Coding', custom: 'Custom' };
   var boardFilters = [
     { id: 'all', label: 'All' },
     { id: 'air', label: 'Chat' },
-    { id: 'dev', label: 'Coding' },
-    { id: 'sup', label: 'Enterprise' },
     { id: 'clm', label: 'Claims' },
+    { id: 'sup', label: 'Enterprise' },
+    { id: 'dev', label: 'Coding' },
     { id: 'custom', label: 'Custom' }
   ].map(function (f) {
     return { id: f.id, label: f.label, on: boardFilter === f.id };
@@ -2066,8 +2176,8 @@ Game.prototype.renderVals = function () {
       cls: 'wl' + (on ? ' on' : ''),
       icon: WL_ICONS[x.id] || WL_ICONS.air,
       presets: [
-        { k: 'Volume', v: formatVolume(seed.monthlyVolume) + ' ' + x.units + ' / mo' },
-        { k: 'Engine', v: capitalize(x.factory) },
+        { k: 'Demand', v: x.demandLabel || (formatVolume(seed.monthlyVolume) + ' ' + x.units + ' / mo') },
+        { k: 'Factory', v: capitalize(x.factory) },
         { k: 'Cost', v: money(seed.fixedMonthly) + ' / mo' },
         { k: 'Data', v: factMap.Data || '' },
         { k: 'Speed', v: factMap.Speed || '' }
@@ -2086,10 +2196,10 @@ Game.prototype.renderVals = function () {
   };
 
   var stepMeta = [
-    { id: 'intro', label: 'Learn' },
-    { id: 'pick', label: 'Setup' },
-    { id: 'bill', label: 'Play' },
-    { id: 'result', label: 'Score' }
+    { id: 'intro', label: 'Token 101' },
+    { id: 'pick', label: 'Try it on' },
+    { id: 'bill', label: 'Optimize' },
+    { id: 'result', label: 'Measure' }
   ];
   var scoreReady = s.screen === 'bill' && ((isWon && !s.result) || !!s.finishOpen);
   var steps = stepMeta.map(function (meta, i) {
@@ -2112,6 +2222,16 @@ Game.prototype.renderVals = function () {
 
   return {
     steps: steps,
+    introStep: s.introStep || 0,
+    introSteps: INTRO_STEPS.map(function (st, i) {
+      return Object.assign({}, st, {
+        i: i,
+        on: i === (s.introStep || 0),
+        done: i < (s.introStep || 0),
+        cls: 'learn-seq-step' + (i === (s.introStep || 0) ? ' is-on' : (i < (s.introStep || 0) ? ' is-done' : ''))
+      });
+    }),
+    introActive: INTRO_STEPS[s.introStep || 0] || INTRO_STEPS[0],
     billTick: s.moves % 2 === 1 ? ' tick' : '',
     isIntro: s.screen === 'intro', isPick: s.screen === 'pick', isBill: s.screen === 'bill', isResult: s.screen === 'result',
     homeOpen: s.homeOpen, lbOpen: s.lbOpen, finishOpen: !!s.finishOpen, boardCount: s.board.length,
@@ -2136,6 +2256,7 @@ Game.prototype.renderVals = function () {
         selected: scene.factory === f.factory
       };
     }),
+    supplyOptions: SUPPLY_OPTIONS,
     w: w,
     bill: money(r.bill), perUnit: dollars(r.per),
     saveTxt: save > 0 ? save + '% lower' : (save === 0 ? 'Starting bill' : Math.abs(save) + '% higher'),
@@ -2279,7 +2400,7 @@ function viewHomeModal(v) {
     '<div class="modal-card" data-act="home-keep-modal" role="dialog" aria-modal="true" aria-labelledby="home-title">' +
       '<div class="kick">Start over</div>' +
       '<h2 id="home-title" class="page-title" style="font-size:32px">Reset this session?</h2>' +
-      '<p class="page-lede" style="margin:0">You will return to Learn. Choose whether to keep the leaderboard (' + v.boardCount + ' score' + (v.boardCount === 1 ? '' : 's') + ') or clear it.</p>' +
+      '<p class="page-lede" style="margin:0">You will return to Token 101. Choose whether to keep the leaderboard (' + v.boardCount + ' score' + (v.boardCount === 1 ? '' : 's') + ') or clear it.</p>' +
       '<div class="modal-actions">' +
         '<button class="ghost" type="button" data-act="home-cancel">Cancel</button>' +
         '<button class="ghost" type="button" data-act="home-keep">Keep scores &amp; reset</button>' +
@@ -2317,15 +2438,15 @@ function viewLeaderboardModal(v) {
   '</div>';
 }
 
-function viewIntro() {
+function viewIntro(v) {
   return '<div class="learn screen-enter screen-enter--flush">' +
     '<div class="learn-bg" aria-hidden="true"></div>' +
     '<div class="learn-body">' +
       '<div class="learn-copy">' +
-        '<h1 class="learn-headline disp">Every AI answer has a price.<br><em>Cut the bill.</em></h1>' +
-        '<p class="learn-lede">TokenOps controls what assistants can spend — every one gets a sandbox, a budget, and a receipt. OpenShell controls what they can do.</p>' +
+        '<h1 class="learn-headline disp">Every AI answer has a price.</h1>' +
+        '<p class="learn-lede">TokenOps controls what assistants can spend — every one gets a sandbox, a budget, and a receipt.</p>' +
         '<div class="learn-cta-row">' +
-          '<button class="cta pulse" data-act="start">Play now ' + ARROW + '</button>' +
+          '<button class="cta pulse" type="button" data-act="start">Let’s optimize your AI use ' + ARROW + '</button>' +
         '</div>' +
       '</div>' +
       '<div class="learn-stage" aria-hidden="true">' +
@@ -2354,22 +2475,14 @@ function viewIntro() {
         '</div>' +
       '</div>' +
     '</div>' +
-    '<div class="learn-strip">' +
-      '<div class="learn-pillar">' +
-        '<div class="n">01 · The token</div>' +
-        '<div class="t">Unit of AI work</div>' +
-        '<div class="d">Every prompt and answer is counted in tokens. That count is the bill.</div>' +
-      '</div>' +
-      '<div class="learn-pillar">' +
-        '<div class="n">02 · Demand · TokenOps</div>' +
-        '<div class="t">Where spend goes</div>' +
-        '<div class="d">Route work, right-size models, and put a budget on every assistant.</div>' +
-      '</div>' +
-      '<div class="learn-pillar">' +
-        '<div class="n">03 · Supply · Factory</div>' +
-        '<div class="t">GPUs you already own</div>' +
-        '<div class="d">Tokens made on your cluster stay cheaper — and idle GPUs still cost money.</div>' +
-      '</div>' +
+    '<div class="learn-strip" role="region" aria-label="Token 101 concepts">' +
+      each(v.introSteps, function (st) {
+        return '<div class="learn-pillar">' +
+          '<div class="n">' + e(st.kick) + '</div>' +
+          '<div class="t">' + e(st.title) + '</div>' +
+          '<div class="d">' + e(st.desc) + '</div>' +
+        '</div>';
+      }) +
     '</div>' +
   '</div>';
 }
@@ -2389,13 +2502,13 @@ function viewPick(v) {
       '</div>' +
     '</div>';
   };
-  return '<div class="screen-enter" style="flex: 1; display: flex; flex-direction: column; padding-top: 24px; padding-bottom: 22px; gap: 18px; min-height: 0">' +
+  return '<div class="screen-enter" style="flex: 1; display: flex; flex-direction: column; padding-top: 16px; padding-bottom: 12px; gap: 12px; min-height: 0">' +
     '<div style="display: flex; justify-content: space-between; align-items: center; gap: 32px; flex: none">' +
       '<div class="stack-sm">' +
-        '<div class="kick">Setup</div>' +
-        '<h1 class="page-title">Choose a scenario</h1>' +
+        '<div class="kick">Try it on</div>' +
+        '<h1 class="page-title">Pick a workload</h1>' +
       '</div>' +
-      '<button class="cta sm" type="button" data-act="confirm">Run scenario ' + ARROW + '</button>' +
+      '<button class="cta sm" type="button" data-act="confirm">Optimize workload ' + ARROW + '</button>' +
     '</div>' +
     '<div class="stagger" style="flex: 1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; min-height: 0">' +
       each(v.wlCards, function (c) {
@@ -2435,8 +2548,8 @@ function viewPick(v) {
           stepper('scene-vol', 'Volume / mo',
             '<span class="mono">' + e(v.volLabel) + '</span>' + (v.volSuffix ? '<span class="suffix">' + e(v.volSuffix) + '</span>' : ''),
             v.volEmpty) +
-          stepper('scene-fixed', 'Engine cost / mo', '<span class="mono">' + e(v.fixedLabel) + '</span>', v.fixedEmpty) +
-          '<div class="field"><label for="scene-factory">Engine</label>' +
+          stepper('scene-fixed', 'Factory cost / mo', '<span class="mono">' + e(v.fixedLabel) + '</span>', v.fixedEmpty) +
+          '<div class="field"><label for="scene-factory">Enterprise AI factory</label>' +
             '<select id="scene-factory" name="scene-factory" data-scene="factory" class="' + (v.factoryEmpty ? 'is-empty' : '') + '">' +
               '<option value=""' + (v.factoryEmpty ? ' selected' : '') + '>—</option>' +
               each(v.factoryOptions, function (f) {
@@ -2455,7 +2568,7 @@ function viewBill(v) {
   return '<div class="screen-enter play">' +
     '<div class="play-head">' +
       '<div class="stack-sm">' +
-        '<div class="kick">Play · ' + e(whoTask(w)) + '</div>' +
+        '<div class="kick">Optimize · ' + e(whoTask(w)) + '</div>' +
         '<h1 class="page-title">Your monthly token bill</h1>' +
       '</div>' +
       (v.isWon
@@ -2664,7 +2777,7 @@ function viewResult(v) {
       '<div class="score-hero card score-photo">' +
         '<div class="score-photo-body">' +
           '<div class="stack-sm">' +
-            '<div class="kick">Score · ' + e(whoTask(w)) + '</div>' +
+            '<div class="kick">' + e(measureKick(w)) + '</div>' +
             '<div class="score-hero-score">' +
               '<div class="mono score-hero-num" aria-label="Score ' + rs.score + '">' + rs.score + '</div>' +
               (rs.won
@@ -2794,6 +2907,26 @@ function viewHintSlot(v) {
   '</div>';
 }
 
+function viewControlsIdle(v) {
+  return '<div class="controls-idle" role="region" aria-label="Optimization controls — coming up in Step 3" aria-disabled="true">' +
+    '<div class="controls-idle-dials">' +
+      '<div class="controls-idle-dial"><span class="controls-idle-knob" aria-hidden="true"></span><span class="controls-idle-label">Workload volume</span></div>' +
+      '<div class="controls-idle-dial"><span class="controls-idle-knob" aria-hidden="true"></span><span class="controls-idle-label">Model size</span></div>' +
+      '<div class="controls-idle-dial"><span class="controls-idle-knob" aria-hidden="true"></span><span class="controls-idle-label">Cloud ↔ Factory</span></div>' +
+    '</div>' +
+    (v.isPick
+      ? '<span class="controls-idle-sep" aria-hidden="true"></span>' +
+        '<div class="controls-idle-supply">' +
+          '<span class="controls-idle-supply-title">Supply options</span>' +
+          each(v.supplyOptions, function (o) {
+            return '<span class="controls-idle-pill"><span class="mono">' + o.n + ' ·</span> ' + e(o.label) + '</span>';
+          }) +
+        '</div>'
+      : '') +
+    '<span class="controls-idle-badge">Idle · Coming up in Step 3</span>' +
+  '</div>';
+}
+
 function viewControls(v) {
   return '<div class="controls-row">' +
     viewHintSlot(v) +
@@ -2813,21 +2946,21 @@ function viewControls(v) {
         '</div>';
       }) +
     '</div>' +
-    '<div class="opt-card" role="region" aria-label="Optimize">' +
+    '<div class="opt-card" role="region" aria-label="TokenHub Optimize — Vision beyond 2027">' +
       '<div class="opt-card-head">' +
         '<div class="opt-card-brand">' +
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg>' +
-          'Optimize' +
+          'TokenHub Optimize' +
         '</div>' +
-        '<span class="opt-demo">Demo</span>' +
+        '<span class="opt-demo">Vision · Beyond 2027</span>' +
       '</div>' +
-      '<p class="opt-card-title">Let TokenOps tune this run</p>' +
-      '<p class="opt-card-sub">Auto-balance model and placement against your goals.</p>' +
-      '<button class="opt-switch-row" type="button" data-act="flip" role="switch" aria-checked="' + v.tglOn + '" aria-label="' + e(v.tglLabel) + '">' +
+      '<p class="opt-card-title">Auto-routing + caching</p>' +
+      '<p class="opt-card-sub">~40% fewer tokens. Knobs carry 2027.</p>' +
+      '<button class="opt-switch-row" type="button" data-act="flip" role="switch" aria-checked="' + v.tglOn + '" aria-label="TokenHub Optimize — Vision beyond 2027">' +
         '<span class="opt-switch-label">' + e(v.tglTxt) + '</span>' +
         '<span class="opt-switch' + (v.tglOn ? ' on' : '') + '" aria-hidden="true"></span>' +
       '</button>' +
-      '<p class="opt-card-foot">*Demo only. Feature coming soon.</p>' +
+      '<p class="opt-card-foot">Longer-term vision · not a 2027 capability.</p>' +
     '</div>' +
   '</div>';
 }
@@ -2859,10 +2992,11 @@ function view(v) {
         '<button class="lb-btn" type="button" data-act="lb-open" aria-label="Open leaderboard">Leaderboard</button>' +
       '</div>' +
     '</div>' +
-    (v.isIntro ? viewIntro() : '') +
+    (v.isIntro ? viewIntro(v) : '') +
     (v.isPick ? viewPick(v) : '') +
     (v.isBill ? viewBill(v) : '') +
     (v.isResult ? viewResult(v) : '') +
+    (v.isPick ? viewControlsIdle(v) : '') +
     (v.isBill ? viewControls(v) : '') +
     viewHomeModal(v) +
     viewLeaderboardModal(v) +
@@ -2921,6 +3055,108 @@ function patch(from, to) {
 
 var stage = document.getElementById('stage');
 var game = new Game(PROPS);
+
+// Capture / deep-link helpers: ?screen=intro|pick|bill|result
+// Optional: &modal=home|lb|hint|finish-win|finish-early|claim
+// Optional: &board=1 seeds sample leaderboard rows
+function applyCaptureDeepLink() {
+  var q = new URLSearchParams(location.search);
+  var screen = q.get('screen');
+  var modal = q.get('modal');
+  var seedBoard = q.get('board') === '1' || q.get('board') === 'true';
+  if (!screen && !modal && !seedBoard) return false;
+
+  var sampleBoard = [
+    { ini: 'AMA', score: 1000, task: 'Customer service chat', cat: 'air', catLabel: 'Featured', custom: false },
+    { ini: 'LEN', score: 860, task: 'Developer coding agent', cat: 'dev', catLabel: 'Builders', custom: false },
+    { ini: 'NVI', score: 720, task: 'Enterprise super agent', cat: 'sup', catLabel: 'Enterprise', custom: false }
+  ];
+
+  var wi = 0;
+  var runW = withScene(W[wi], emptyCustomScene());
+  var winList = wins(runW);
+  var win = winList.length ? winList[0].s : { v: 2, m: 1, p: 4, t: true };
+  var r = calc(runW, win.v, win.m, win.p, win.t);
+  var resultWin = { r: r, score: 1000, early: false, met: 4, custom: false };
+  var resultEarly = { r: r, score: 420, early: true, met: 2, custom: false };
+
+  var patch = { last: Date.now(), homeOpen: false, lbOpen: false, finishOpen: false, kbOpen: false, hintOpen: false, claiming: false };
+
+  if (seedBoard) patch.board = sampleBoard;
+
+  if (screen === 'pick') {
+    Object.assign(patch, {
+      screen: 'pick', wi: wi, runW: null, result: null, posted: false, postSkipped: false, initials: ''
+    });
+  } else if (screen === 'bill') {
+    Object.assign(patch, {
+      screen: 'bill', wi: wi, runW: runW, v: win.v, m: win.m, p: win.p, t: win.t,
+      key: null, moves: 3, result: null, posted: false, postSkipped: false, initials: '', hintOpen: false
+    });
+  } else if (screen === 'result') {
+    Object.assign(patch, {
+      screen: 'result', wi: wi, runW: runW, v: win.v, m: win.m, p: win.p, t: win.t,
+      result: resultWin, posted: false, postSkipped: false, claiming: false, initials: ''
+    });
+  } else {
+    Object.assign(patch, { screen: 'intro', runW: null, result: null });
+  }
+
+  if (modal === 'home') {
+    patch.homeOpen = true;
+    if (patch.screen === 'intro') {
+      patch.screen = 'pick';
+    }
+  } else if (modal === 'lb') {
+    patch.lbOpen = true;
+  } else if (modal === 'hint') {
+    patch.screen = 'bill';
+    patch.runW = runW;
+    patch.v = 2; patch.m = 2; patch.p = 0; patch.t = false;
+    patch.hintOpen = true;
+    patch.result = null;
+  } else if (modal === 'finish-win') {
+    patch.screen = 'bill';
+    patch.runW = runW;
+    patch.v = win.v; patch.m = win.m; patch.p = win.p; patch.t = win.t;
+    patch.finishOpen = true;
+    patch.result = resultWin;
+  } else if (modal === 'finish-early') {
+    patch.screen = 'bill';
+    patch.runW = runW;
+    patch.v = 2; patch.m = 2; patch.p = 0; patch.t = false;
+    patch.finishOpen = true;
+    patch.result = resultEarly;
+  } else if (modal === 'claim') {
+    patch.screen = 'result';
+    patch.runW = runW;
+    patch.v = win.v; patch.m = win.m; patch.p = win.p; patch.t = win.t;
+    patch.result = resultWin;
+    patch.claiming = true;
+    patch.posted = false;
+    patch.postSkipped = false;
+    patch.initials = 'AMA';
+  } else if (modal === 'claim-done') {
+    patch.screen = 'result';
+    patch.runW = runW;
+    patch.v = win.v; patch.m = win.m; patch.p = win.p; patch.t = win.t;
+    patch.result = resultWin;
+    patch.posted = true;
+    patch.claiming = false;
+    patch.initials = 'AMA';
+    if (!seedBoard) {
+      patch.board = [{ ini: 'AMA', score: 1000, task: runW.task, cat: runW.id, catLabel: runW.tag || 'Featured', custom: false }];
+    }
+  }
+
+  // Freeze idle reset while a capture deep-link is active
+  game.props.idleSeconds = 3600;
+  game.props.resultSeconds = 3600;
+  Object.assign(game.state, patch);
+  return true;
+}
+applyCaptureDeepLink();
+
 function render() {
   var tpl = document.createElement('template');
   tpl.innerHTML = view(game.renderVals());
@@ -3008,6 +3244,8 @@ stage.addEventListener('click', function (ev) {
     case 'lb-close': game.closeLeaderboard(); break;
     case 'goto': game.goto(el.getAttribute('data-screen')); break;
     case 'start': game.toPick(); break;
+    case 'intro-step': game.setIntroStep(i); break;
+    case 'intro-next': game.nextIntroStep(); break;
     case 'pick': game.pickWorkload(i); break;
     case 'pick-custom': game.pickCustom(); break;
     case 'confirm': game.begin(game.state.wi); break;
