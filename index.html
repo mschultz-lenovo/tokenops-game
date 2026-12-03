@@ -957,7 +957,15 @@ button:disabled{cursor:not-allowed}
   box-shadow:var(--elevation-1);
 }
 .score-photo-body{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.score-photo-meta{display:flex;flex-direction:column;gap:6px;min-width:0;align-items:flex-end;text-align:right}
+.score-photo-meta{display:flex;flex-direction:column;gap:12px;min-width:0;align-items:flex-end;text-align:right}
+.score-photo-meta .pill{
+  height:68px;padding:0 28px;font-size:38px;letter-spacing:-.015em;line-height:1;
+}
+.score-range{
+  font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1.1;
+  color:var(--color-text-icon-placeholder);font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.score-range strong{color:var(--color-text-icon-primary);font-weight:800}
 .score-photo-lockup{
   display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;
 }
@@ -2816,7 +2824,7 @@ function viewResult(v) {
           '</div>' +
           '<div class="score-photo-meta">' +
             '<span class="' + e(v.saveCls) + '">' + e(v.saveTxt) + '</span>' +
-            '<div class="cap" style="font-size: 13px"><span style="text-decoration: line-through; color: var(--color-text-icon-placeholder)">' + e(rs.before) + '</span> → <strong style="color: var(--color-text-icon-primary)">' + e(rs.after) + '</strong></div>' +
+            '<div class="score-range mono"><span style="text-decoration: line-through">' + e(rs.before) + '</span> → <strong>' + e(rs.after) + '</strong></div>' +
           '</div>' +
         '</div>' +
       '</div>' +
