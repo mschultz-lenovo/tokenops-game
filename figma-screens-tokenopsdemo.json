@@ -1,0 +1,39 @@
+{
+  "baseUrl": "https://tokenopsdemo.vercel.app/",
+  "figmaFile": "https://www.figma.com/design/T39nCDy4mdy9UyB9pf83jY/TokenHub-TechWorld-Demo?node-id=826-307",
+  "figmaFileKey": "T39nCDy4mdy9UyB9pf83jY",
+  "viewports": [
+    { "name": "Desktop", "width": 1440 },
+    { "name": "Mobile", "width": 390 }
+  ],
+  "screens": [
+    { "name": "Explore", "path": "/", "nav": "home", "include": true },
+    { "name": "Dashboard", "path": "/", "nav": "dashboard", "include": true },
+    { "name": "Cost overview", "path": "/", "nav": "cost", "include": true },
+    { "name": "Cost by model", "path": "/", "nav": "cost-by-model", "include": true },
+    { "name": "Cost by trace", "path": "/", "nav": "cost-by-trace", "include": true },
+    { "name": "Invoice reconciliation", "path": "/", "nav": "invoice-reconciliation", "include": true },
+    { "name": "Pricing and rates", "path": "/", "nav": "pricing-and-rates", "include": true },
+    { "name": "Optimization overview", "path": "/", "nav": "optimization", "include": true },
+    { "name": "Intelligent routing", "path": "/", "nav": "intelligent-routing", "include": true },
+    { "name": "Prompt lab", "path": "/", "nav": "prompt-lab", "include": true },
+    { "name": "Routing decisions", "path": "/", "nav": "routing-decisions", "include": true },
+    { "name": "Model analyzer", "path": "/", "nav": "model-analyzer", "include": true },
+    { "name": "Caching", "path": "/", "nav": "caching", "include": true },
+    { "name": "Energy", "path": "/", "nav": "energy", "include": true },
+    { "name": "Operations overview", "path": "/", "nav": "operations", "include": true },
+    { "name": "Model registry", "path": "/", "nav": "model-registry", "include": true },
+    { "name": "Model deployments", "path": "/", "nav": "model-deployments", "include": true },
+    { "name": "GPU fleet", "path": "/", "nav": "gpu-fleet", "include": true },
+    { "name": "GPU registry", "path": "/", "nav": "gpu-registry", "include": true },
+    { "name": "Alerts", "path": "/", "nav": "alert-list", "include": true },
+    { "name": "Alert rules", "path": "/", "nav": "alert-rules", "include": true },
+    { "name": "Administration overview", "path": "/", "nav": "administration", "include": true },
+    { "name": "Connections", "path": "/", "nav": "connections", "include": true },
+    { "name": "Access keys", "path": "/", "nav": "access-keys", "include": true },
+    { "name": "Quotas", "path": "/", "nav": "quotas", "include": true },
+    { "name": "Explore a scenario", "path": "/", "nav": "state:scenario", "include": true },
+    { "name": "Test a Prompt", "path": "/", "nav": "state:prompt", "include": true },
+    { "name": "Notifications panel", "path": "/", "nav": "state:notifications", "include": true }
+  ]
+}

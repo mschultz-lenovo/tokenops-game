@@ -1,0 +1,23 @@
+{
+  "baseUrl": "http://localhost:4173/",
+  "figmaFile": "https://www.figma.com/design/T39nCDy4mdy9UyB9pf83jY/TokenHub-TechWorld-Demo?node-id=826-307",
+  "figmaFileKey": "T39nCDy4mdy9UyB9pf83jY",
+  "viewports": [
+    { "name": "Desktop", "width": 1440 },
+    { "name": "Mobile", "width": 390 }
+  ],
+  "screens": [
+    { "name": "Learn", "path": "/", "include": true },
+    { "name": "Setup", "path": "/?screen=pick", "include": true },
+    { "name": "Play", "path": "/?screen=bill", "include": true },
+    { "name": "Play hint", "path": "/?screen=bill&modal=hint", "include": true },
+    { "name": "Finish win", "path": "/?screen=bill&modal=finish-win", "include": true },
+    { "name": "Finish early", "path": "/?screen=bill&modal=finish-early", "include": true },
+    { "name": "Score", "path": "/?screen=result", "include": true },
+    { "name": "Claim initials", "path": "/?screen=result&modal=claim", "include": true },
+    { "name": "Score claimed", "path": "/?screen=result&modal=claim-done&board=1", "include": true },
+    { "name": "Start over modal", "path": "/?screen=pick&modal=home", "include": true },
+    { "name": "Leaderboard empty", "path": "/?screen=intro&modal=lb", "include": true },
+    { "name": "Leaderboard filled", "path": "/?screen=intro&modal=lb&board=1", "include": true }
+  ]
+}
