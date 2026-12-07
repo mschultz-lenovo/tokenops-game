@@ -1415,26 +1415,28 @@ button:disabled{cursor:not-allowed}
   50%{transform:scale(1.045);box-shadow:0 10px 28px color-mix(in srgb, #000 22%, transparent),0 0 0 8px color-mix(in srgb, #fff 18%, transparent)}
 }
 .claim-modal{
-  width:min(720px,100%);max-height:min(86vh,820px);
+  width:min(920px,100%);max-height:min(86vh,820px);
   padding:28px 28px 24px;gap:18px;overflow:auto;
 }
-.claim-modal-name{
-  min-height:80px;padding:16px 20px;border-radius:var(--radius-200);
+.ini-dials{
+  display:flex;justify-content:center;align-items:stretch;gap:16px;width:100%;
+}
+.ini-dial.card{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:14px;min-width:0;padding:20px 12px 18px;overflow:visible;
   background:var(--color-surfaces-on-container);
-  border:var(--stroke-100) solid var(--color-stroke-border);
-  display:flex;align-items:center;justify-content:center;gap:4px;
-  font-size:36px;font-weight:700;letter-spacing:.04em;line-height:1;
-  color:var(--color-text-icon-primary);text-align:center;
-  word-break:break-word;
 }
-.claim-modal-name.is-empty{color:var(--color-text-icon-placeholder);letter-spacing:.08em;font-weight:600;font-size:20px}
-.claim-modal .kbd-row{justify-content:center}
-.claim-modal .kbd-key{min-width:56px;height:56px;font-size:22px}
-.claim-modal .kbd-key.space,
-.claim-modal .kbd-key.wide{
-  min-width:128px;font-size:18px;font-weight:700;letter-spacing:0;text-transform:none;
+.ini-letter{
+  font-size:64px;font-weight:700;line-height:1;letter-spacing:0;
+  color:var(--color-text-icon-primary);min-width:1.1ch;text-align:center;
 }
-.claim-modal .kbd-key.space{min-width:180px}
+.ini-dial .dial-row{gap:12px}
+.ini-dial.is-active .knob{
+  border-color:var(--color-primary-primary);
+  box-shadow:0 0 0 3px color-mix(in srgb, var(--color-primary-primary) 18%, transparent);
+}
+.ini-dial.is-active .ini-letter{color:var(--color-primary-primary)}
+.ini-dial.is-active .ptr{animation:knobNudge .35s cubic-bezier(.2,.8,.2,1)}
 .claim-modal-score{
   display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:4px;
 }
@@ -1443,11 +1445,18 @@ button:disabled{cursor:not-allowed}
   font-size:56px;font-weight:700;letter-spacing:-0.03em;line-height:1;
   color:var(--color-primary-primary);
 }
+.finish-overlay{overflow:visible}
+.finish-burst{
+  position:relative;isolation:isolate;overflow:visible;flex:none;
+  width:min(560px,100%);max-width:100%;
+  display:flex;justify-content:center;
+}
 .finish-modal{
-  position:relative;overflow:hidden;
-  width:min(560px,100%);align-items:center;text-align:center;
+  position:relative;z-index:1;overflow:hidden;
+  width:100%;align-items:center;text-align:center;
   padding:var(--space-800) var(--space-700) var(--space-700);
   gap:var(--space-500);
+  background-color:var(--color-surfaces-container);
 }
 .finish-modal.is-win{
   background:
@@ -1486,12 +1495,13 @@ button:disabled{cursor:not-allowed}
 .finish-stat .mono{font-size:22px;font-weight:700;line-height:1.1}
 .finish-stat .cap{font-size:12px}
 .finish-confetti{
-  pointer-events:none;position:absolute;inset:-8% -4% -12%;overflow:hidden;z-index:0;
+  pointer-events:none;position:absolute;left:50%;top:50%;
+  width:0;height:0;overflow:visible;z-index:0;
 }
-.finish-modal > *:not(.finish-confetti){position:relative;z-index:1}
 .finish-confetti i{
-  position:absolute;top:42%;left:50%;
+  position:absolute;top:0;left:0;
   width:var(--w);height:var(--h);
+  margin-left:calc(var(--w) / -2);margin-top:calc(var(--h) / -2);
   background:var(--c);border-radius:var(--r, 2px);
   opacity:0;
   transform:translate3d(0,0,0) rotate(0deg);
@@ -1499,9 +1509,8 @@ button:disabled{cursor:not-allowed}
 }
 @keyframes confettiBurst{
   0%{opacity:0;transform:translate3d(0,0,0) rotate(0deg) scale(.6)}
-  8%{opacity:1;transform:translate3d(calc(var(--dx) * .15), calc(var(--dy) * .1), 0) rotate(calc(var(--rot) * .2)) scale(1)}
-  55%{opacity:1}
-  100%{opacity:.85;transform:translate3d(var(--dx), var(--dy), 0) rotate(var(--rot)) scale(1)}
+  12%{opacity:1;transform:translate3d(calc(var(--dx) * .2), calc(var(--dy) * .2), 0) rotate(calc(var(--rot) * .15)) scale(1)}
+  100%{opacity:.92;transform:translate3d(var(--dx), var(--dy), 0) rotate(var(--rot)) scale(1)}
 }
 @media (prefers-reduced-motion: reduce){
   .finish-confetti i{animation:none;opacity:0}
@@ -1716,7 +1725,7 @@ button:disabled{cursor:not-allowed}
   .score-join--cta,.score-join--cta .cta-invite,
   .learn-receipt,.learn-receipt::before,.learn-ba-num.after,
   .opt-card::before,.opt-stat-num,.opt-glint i,
-  .learn-strip,.finish-confetti i,
+  .learn-strip,.finish-confetti i,.ini-dial.is-active .ptr,
   .goal-row.is-done,.dial.is-active .ptr,.dial.is-active .det span.on,
   .score-out-icon,.score-out-icon svg,.score-out-icon::after,
   .poster-value .pv-bar,
@@ -1996,6 +2005,19 @@ function cycleIndex(list, cur, d) {
   if (cur < 0) return d >= 0 ? 0 : list.length - 1;
   return (cur + d + list.length) % list.length;
 }
+var INI_ALPHA = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+var INI_STEP = 360 / INI_ALPHA.length;
+function claimLetters(raw) {
+  var cleaned = String(raw || '').toUpperCase().replace(/[^A-Z]/g, '');
+  return (cleaned + 'AAA').slice(0, 3).split('');
+}
+function initialAngles(s, chars) {
+  return [0, 1, 2].map(function (n) {
+    if (s.iniAng && typeof s.iniAng[n] === 'number') return s.iniAng[n];
+    var idx = INI_ALPHA.indexOf(chars[n]);
+    return (idx < 0 ? 0 : idx) * INI_STEP;
+  });
+}
 function activeW(s) { return s.runW || W[s.wi]; }
 function dialLabelHtml(label) {
   if (label === 'Cloud ↔ Factory') {
@@ -2232,44 +2254,34 @@ Game.prototype.toggle = function () {
 Game.prototype.startClaim = function () {
   var s = this.state;
   if (s.screen !== 'result' || s.posted || s.postSkipped) return;
-  this.setState({ claiming: true, kbOpen: false, lbOpen: false, initials: '', last: Date.now() });
+  this.setState({
+    claiming: true, kbOpen: false, lbOpen: false,
+    initials: 'AAA', iniAng: [0, 0, 0], iniOn: -1, last: Date.now()
+  });
 };
 Game.prototype.cancelClaim = function () {
   var s = this.state;
   if (!s.claiming || s.posted) return;
-  this.setState({ claiming: false, kbOpen: false, initials: '', last: Date.now() });
+  this.setState({ claiming: false, kbOpen: false, initials: '', iniAng: null, iniOn: -1, last: Date.now() });
 };
 Game.prototype.skipPost = function () {
   var s = this.state;
   if (s.screen !== 'result' || s.posted) return;
-  this.setState({ postSkipped: true, claiming: false, kbOpen: false, initials: '', last: Date.now() });
+  this.setState({ postSkipped: true, claiming: false, kbOpen: false, initials: '', iniAng: null, iniOn: -1, last: Date.now() });
 };
-Game.prototype.openKeyboard = function () {
-  var s = this.state;
-  if (s.screen !== 'result' || s.posted || s.postSkipped) return;
-  this.setState({ claiming: true, kbOpen: false, initials: s.claiming ? s.initials : '', last: Date.now() });
-};
-Game.prototype.closeKeyboard = function () {
-  if (!this.state.kbOpen) return;
-  this.setState({ kbOpen: false, last: Date.now() });
-};
-Game.prototype.typeInitial = function (ch) {
+Game.prototype.spinInitial = function (i, d) {
   var s = this.state;
   if (s.screen !== 'result' || s.posted || s.postSkipped || !s.claiming) return;
-  ch = String(ch || '');
-  if (ch === ' ') {
-    if (!s.initials.length || s.initials.length >= 16 || /\s$/.test(s.initials)) return;
-    this.setState({ initials: s.initials + ' ', last: Date.now() });
-    return;
-  }
-  ch = ch.toUpperCase();
-  if (!/^[A-Z0-9]$/.test(ch) || s.initials.length >= 16) return;
-  this.setState({ initials: s.initials + ch, last: Date.now() });
-};
-Game.prototype.backspaceInitial = function () {
-  var s = this.state;
-  if (s.screen !== 'result' || s.posted || s.postSkipped || !s.claiming || !s.initials.length) return;
-  this.setState({ initials: s.initials.slice(0, -1), last: Date.now() });
+  i = +i;
+  d = d < 0 ? -1 : 1;
+  if (i < 0 || i > 2) return;
+  var chars = claimLetters(s.initials);
+  var angs = initialAngles(s, chars);
+  var idx = INI_ALPHA.indexOf(chars[i]);
+  if (idx < 0) idx = 0;
+  chars[i] = INI_ALPHA.charAt((idx + d + INI_ALPHA.length) % INI_ALPHA.length);
+  angs[i] = angs[i] + d * INI_STEP;
+  this.setState({ initials: chars.join(''), iniAng: angs, iniOn: i, last: Date.now() });
 };
 Game.prototype.setBoardFilter = function (filter) {
   var next = filter || 'all';
@@ -2282,7 +2294,9 @@ Game.prototype.post = function () {
   var w = activeW(s);
   var base = W[s.wi] || w;
   var custom = !!(s.result && s.result.custom);
-  var name = String(s.initials || '').replace(/\s+/g, ' ').trim();
+  if (!s.claiming) return;
+  var name = claimLetters(s.initials).join('');
+  if (!/^[A-Z]{3}$/.test(name)) return;
   this.setState({
     posted: true, claiming: false, kbOpen: false, last: Date.now(),
     board: s.board.concat([{
@@ -2578,15 +2592,19 @@ Game.prototype.renderVals = function () {
     showClaimAsk: s.screen === 'result' && !s.posted && !s.postSkipped,
     showClaimDone: s.screen === 'result' && (s.posted || s.postSkipped),
     canSubmit: !s.posted && !s.postSkipped,
-    claimName: s.initials,
-    claimNameEmpty: !String(s.initials || '').trim(),
-    kbOpen: s.kbOpen,
-    kbRows: [['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P'], ['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L'], ['Z', 'X', 'C', 'V', 'B', 'N', 'M']],
+    claimName: claimLetters(s.initials).join(''),
+    iniDials: (function () {
+      var chars = claimLetters(s.initials);
+      var angs = initialAngles(s, chars);
+      return [0, 1, 2].map(function (i) {
+        return { i: i, ch: chars[i], ang: Math.round(angs[i] * 100) / 100, on: s.iniOn === i };
+      });
+    })(),
     lbHint: s.posted
       ? 'You are on the board — snap a photo, then play again'
       : (s.postSkipped
         ? 'Leaderboard stays open anytime from the header'
-        : 'Optional — initials or a nickname'),
+        : 'Turn each dial to set three initials'),
     boardFilters: boardFilters,
     boardFilter: boardFilter,
     board: sorted.slice(0, 10).map(mapBoardRow),
@@ -2885,24 +2903,21 @@ function viewBill(v) {
   '</div>';
 }
 
-function viewKeyboard(v) {
-  if (!v.kbOpen) return '';
-  return '<div class="kbd-overlay" data-act="kb-dismiss">' +
-    '<div class="kbd" data-act="kb-keep">' +
-      '<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px">' +
-        '<div class="kick" style="font-size: 14px">Type a name</div>' +
-        '<div class="mono" style="font-size: 28px; font-weight: 700">' + e(v.claimName || '·') + '</div>' +
-      '</div>' +
-      each(v.kbRows, function (row) {
-        return '<div class="kbd-row">' + each(row, function (ch) {
-          return '<button class="kbd-key" type="button" data-act="kb-key" data-ch="' + ch + '">' + ch + '</button>';
-        }) + '</div>';
-      }) +
-      '<div class="kbd-row">' +
-        '<button class="kbd-key wide" type="button" data-act="kb-back">Delete</button>' +
-        '<button class="kbd-key wide primary" type="button" data-act="kb-done">Done</button>' +
-      '</div>' +
-    '</div>' +
+function viewInitialDials(v) {
+  var minus = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg>';
+  var plus = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"></path></svg>';
+  return '<div class="ini-dials" role="group" aria-label="Initials ' + e(v.claimName) + '">' +
+    each(v.iniDials, function (d) {
+      var n = d.i + 1;
+      return '<div class="card ini-dial' + (d.on ? ' is-active' : '') + '">' +
+        '<div class="ini-letter mono" aria-hidden="true">' + e(d.ch) + '</div>' +
+        '<div class="dial-row">' +
+          '<button class="nb" type="button" data-act="ini-dec" data-i="' + d.i + '" aria-label="Previous letter for initial ' + n + '">' + minus + '</button>' +
+          '<div class="knob" aria-hidden="true"><div class="ptr" style="transform: rotate(' + d.ang + 'deg)"></div></div>' +
+          '<button class="nb" type="button" data-act="ini-inc" data-i="' + d.i + '" aria-label="Next letter for initial ' + n + '">' + plus + '</button>' +
+        '</div>' +
+      '</div>';
+    }) +
   '</div>';
 }
 
@@ -2938,18 +2953,23 @@ function viewScoreJoin(v) {
 
 function confettiHtml() {
   var colors = ['#ED1C24', 'var(--series-cloud)', 'var(--series-factory)', 'var(--series-laptop)', 'var(--series-energy)', 'var(--color-success-success)', 'var(--color-badge-gold)', 'var(--color-primary-primary)'];
+  var hw = 300, hh = 340;
   var bits = [];
-  for (var i = 0; i < 48; i++) {
-    var angle = (i / 48) * Math.PI * 2 + (i % 5) * 0.15;
-    var dist = 120 + (i % 9) * 28;
+  var n = 56;
+  for (var i = 0; i < n; i++) {
+    var angle = (i / n) * Math.PI * 2 + (i % 5) * 0.04;
+    var c = Math.abs(Math.cos(angle));
+    var s = Math.abs(Math.sin(angle));
+    var edge = Math.min(c > 0.02 ? hw / c : 9999, s > 0.02 ? hh / s : 9999);
+    var dist = edge + 36 + (i % 6) * 18;
     var dx = Math.round(Math.cos(angle) * dist) + 'px';
-    var dy = Math.round(-40 + Math.sin(angle) * dist * 0.55 + (i % 6) * 36) + 'px';
-    var w = 6 + (i % 5);
-    var h = (i % 3 === 0) ? w : (10 + ((i * 3) % 12));
+    var dy = Math.round(Math.sin(angle) * dist) + 'px';
+    var w = 7 + (i % 5);
+    var h = (i % 3 === 0) ? w : (12 + ((i * 3) % 14));
     var r = (i % 4 === 0) ? '50%' : '2px';
-    var rot = ((i % 2 ? 1 : -1) * (140 + (i * 19) % 280)) + 'deg';
-    var dur = (2.4 + (i % 8) * 0.18).toFixed(2) + 's';
-    var delay = ((i % 12) * 0.04).toFixed(2) + 's';
+    var rot = ((i % 2 ? 1 : -1) * (160 + (i * 19) % 280)) + 'deg';
+    var dur = (2.2 + (i % 8) * 0.16).toFixed(2) + 's';
+    var delay = ((i % 10) * 0.035).toFixed(2) + 's';
     bits.push(
       '<i style="--w:' + w + 'px;--h:' + h + 'px;--r:' + r + ';--c:' + colors[i % colors.length] +
       ';--dx:' + dx + ';--dy:' + dy + ';--rot:' + rot + ';--dur:' + dur + ';--delay:' + delay + '"></i>'
@@ -2962,9 +2982,10 @@ function viewFinishModal(v) {
   if (!v.finishOpen || !(v.finishWin || v.finishEarly) || !v.rs) return '';
   var rs = v.rs;
   var win = !!v.finishWin;
-  return '<div class="modal-overlay" data-act="finish-continue">' +
-    '<div class="modal-card finish-modal ' + (win ? 'is-win' : 'is-early') + '" data-act="finish-keep" role="dialog" aria-modal="true" aria-labelledby="finish-title">' +
+  return '<div class="modal-overlay finish-overlay" data-act="finish-continue">' +
+    '<div class="finish-burst">' +
       (win ? confettiHtml() : '') +
+      '<div class="modal-card finish-modal ' + (win ? 'is-win' : 'is-early') + '" data-act="finish-keep" role="dialog" aria-modal="true" aria-labelledby="finish-title">' +
       '<div class="stack-sm" style="align-items: center">' +
         '<div class="kick">' + (win ? 'Victory' : 'Score summary') + '</div>' +
         '<h2 id="finish-title" class="page-title">' + e(v.finishTitle) + '</h2>' +
@@ -2993,6 +3014,7 @@ function viewFinishModal(v) {
           e(v.finishCta) + ' ' + ARROW +
         '</button>' +
       '</div>' +
+      '</div>' +
     '</div>' +
   '</div>';
 }
@@ -3003,24 +3025,13 @@ function viewClaimModal(v) {
     '<div class="modal-card claim-modal" data-act="claim-keep" role="dialog" aria-modal="true" aria-labelledby="claim-title">' +
       '<div class="stack-sm" style="align-items: center; text-align: center">' +
         '<div class="kick">Leaderboard</div>' +
-        '<h2 id="claim-title" class="page-title" style="font-size: 28px">Enter your initials or nickname</h2>' +
+        '<h2 id="claim-title" class="page-title" style="font-size: 28px">Enter your initials</h2>' +
         '<div class="claim-modal-score">' +
           '<div class="cap">Your score</div>' +
           '<div class="mono" aria-label="Score ' + v.rs.score + '">' + v.rs.score + '</div>' +
         '</div>' +
       '</div>' +
-      '<div class="claim-modal-name mono' + (v.claimNameEmpty ? ' is-empty' : '') + '" aria-live="polite">' +
-        (v.claimNameEmpty ? 'Type initials or nickname' : e(v.claimName)) +
-      '</div>' +
-      each(v.kbRows, function (row) {
-        return '<div class="kbd-row">' + each(row, function (ch) {
-          return '<button class="kbd-key" type="button" data-act="kb-key" data-ch="' + ch + '">' + ch + '</button>';
-        }) + '</div>';
-      }) +
-      '<div class="kbd-row">' +
-        '<button class="kbd-key space" type="button" data-act="kb-key" data-ch=" ">Space</button>' +
-        '<button class="kbd-key wide" type="button" data-act="kb-back">Delete</button>' +
-      '</div>' +
+      viewInitialDials(v) +
       '<div class="modal-actions">' +
         '<button class="ghost" type="button" data-act="claim-cancel">Cancel</button>' +
         '<button class="cta sm" type="button" data-act="post">Post</button>' +
@@ -3496,11 +3507,8 @@ stage.addEventListener('click', function (ev) {
     case 'claim-skip': game.skipPost(); break;
     case 'post': game.post(); break;
     case 'again': game.toPick(); break;
-    case 'kb-open': game.openKeyboard(); break;
-    case 'kb-done':
-    case 'kb-dismiss': game.closeKeyboard(); break;
-    case 'kb-key': game.typeInitial(el.getAttribute('data-ch')); break;
-    case 'kb-back': game.backspaceInitial(); break;
+    case 'ini-dec': game.spinInitial(i, -1); break;
+    case 'ini-inc': game.spinInitial(i, 1); break;
     case 'dec': game.knob(i, -1); break;
     case 'inc': game.knob(i, 1); break;
     case 'flip': game.toggle(); break;
@@ -3526,18 +3534,8 @@ document.addEventListener('keydown', function (ev) {
   }
   if (game.state.claiming && game.state.screen === 'result') {
     if (ev.key === 'Escape') { game.cancelClaim(); ev.preventDefault(); return; }
-    if (ev.key === 'Backspace') { game.backspaceInitial(); ev.preventDefault(); return; }
     if (ev.key === 'Enter') { game.post(); ev.preventDefault(); return; }
-    if (ev.key === ' ') { game.typeInitial(' '); ev.preventDefault(); return; }
-    if (/^[a-zA-Z0-9]$/.test(ev.key)) { game.typeInitial(ev.key); ev.preventDefault(); }
-    return;
   }
-  if (!game.state.kbOpen || game.state.screen !== 'result') return;
-  if (ev.key === 'Escape') { game.closeKeyboard(); ev.preventDefault(); return; }
-  if (ev.key === 'Backspace') { game.backspaceInitial(); ev.preventDefault(); return; }
-  if (ev.key === 'Enter') { game.closeKeyboard(); ev.preventDefault(); return; }
-  if (ev.key === ' ') { game.typeInitial(' '); ev.preventDefault(); return; }
-  if (/^[a-zA-Z0-9]$/.test(ev.key)) { game.typeInitial(ev.key); ev.preventDefault(); }
 });
 
 render();
